@@ -1,20 +1,19 @@
-// 1. KONFIGURASI SUPABASE (Pakai self-hosted Coolify lu yang asli)
+// 1. KONFIGURASI SUPABASE SELF-HOSTED COOLIFY
 const SUPABASE_URL = 'http://supabasekong-rz9k7kx1d763mrulbvdcr7yl.103.193.179.235.sslip.io:8000';
 const SUPABASE_ANON_KEY = 'eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJzdXBhYmFzZSIsImlhdCI6MTc4MTUxODMyMCwiZXhwIjo0OTM3MTkxOTIwLCJyb2xlIjoiYW5vbiJ9.7MzLWh3rHPjrTP5h56wQHgGhv5v4GtI5yIM19Qdyw_c';
 
-// Pastikan namanya 'supabase'
-const supabase = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+// PERBAIKAN FATAL: Gunakan nama 'supabaseClient' dan ambil library dari 'window.supabase'
+const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
+// Fungsi test koneksi dengan Alert untuk Debugging di HP
 async function testConnection() {
     try {
-        const { data, error } = await supabase.from('bx_curhat_anonim').select('*').limit(1);
+        const { data, error } = await supabaseClient.from('bx_curhat_anonim').select('*').limit(1);
         if (error) {
-             console.log("❌ Koneksi Error:", error);
-        } else {
-             console.log("✅ Koneksi Sukses! Database Coolify jalan:", data);
+             alert("❌ Supabase Error (Cek RLS/Tabel): " + error.message);
         }
     } catch (err) {
-        console.error("❌ Terjadi masalah:", err);
+        alert("❌ Script Crash: " + err.message);
     }
 }
 
@@ -38,8 +37,7 @@ async function fetchCurhatan() {
     container.innerHTML = ''; 
     bubblesData = [];
 
-    // PERBAIKAN: Pakai 'supabase', BUKAN 'supabaseClient'
-    const { data, error } = await supabase
+    const { data, error } = await supabaseClient
         .from('bx_curhat_anonim')
         .select('*')
         .order('created_at', { ascending: false })
@@ -50,7 +48,7 @@ async function fetchCurhatan() {
         return;
     }
 
-    if (data) {
+    if (data && data.length > 0) {
         data.forEach(item => {
             renderBubbleToScreen(item.id, item.teks_curhat, item.total_reaksi, item.detail_reaksi?.list || []);
         });
@@ -220,8 +218,7 @@ btnReacts.forEach(btn => {
             }, i * 80);
         }
 
-        // PERBAIKAN: Pakai 'supabase', BUKAN 'supabaseClient'
-        await supabase
+        await supabaseClient
             .from('bx_curhat_anonim')
             .update({ 
                 total_reaksi: totalReactions,
@@ -255,14 +252,13 @@ function updateModalReactions(b) {
 btnSend.addEventListener('click', async () => {
     const text = inputCurhat.value.trim();
     if (text) {
-        // PERBAIKAN: Pakai 'supabase', BUKAN 'supabaseClient'
-        const { data, error } = await supabase
+        const { data, error } = await supabaseClient
             .from('bx_curhat_anonim')
             .insert([{ teks_curhat: text }])
             .select();
 
         if (error) {
-            console.error('Gagal ngirim:', error.message);
+            alert('❌ Gagal ngirim: ' + error.message);
             return;
         }
 
