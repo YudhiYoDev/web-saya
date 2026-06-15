@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+        <title>Bubble Starbite | Ruang Curhat Anonim</title>
+    <meta name="title" content="Bubble Starbite | Ruang Curhat Anonim">
+    <meta name="description" content="Punya rahasia? Curhatin aja di sini 100% anonim! Biarkan pesanmu melayang di akuarium virtual kami dan lihat hujan reaksi dari komunitas Starbite.">
+    <meta name="keywords" content="starbite, curhat anonim, bubble confession, virtual idol, ruang rahasia, komunitas anonim">
+    <meta name="author" content="Starbite Official">
+
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://bubble.starbite-official.com/">
+    <meta property="og:title" content="Bubble Starbite | Ruang Curhat Anonim">
+    <meta property="og:description" content="Punya rahasia? Curhatin aja di sini 100% anonim! Biarkan pesanmu melayang di akuarium virtual kami dan lihat hujan reaksi dari komunitas.">
+    <meta property="og:image" content="https://bubble.starbite-official.com/bubble.jpg">
+
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="https://bubble.starbite-official.com/">
+    <meta property="twitter:title" content="Bubble Starbite | Ruang Curhat Anonim">
+    <meta property="twitter:description" content="Punya rahasia? Curhatin aja di sini 100% anonim! Biarkan pesanmu melayang dan dapatkan reaksi seru.">
+    <meta property="twitter:image" content="https://bubble.starbite-official.com/bubble.jpg">
+    
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.json">
+        <link rel="icon" type="image/png" href="bubble.png">
+    
+    <link rel="shortcut icon" type="image/png" href="bubble.png">
+    
+    <link rel="apple-touch-icon" href="bubble.png">
+
+</head>
+<body>
+    <div id="bubble-container"></div>
+    
+    <div class="input-area">
+        <textarea id="curhat-input" placeholder="Tulis rahasiamu... (100% Anonim)"></textarea>
+        <button id="btn-send">Kirim</button>
+    </div>
+
+    <div id="modal" class="hidden">
+        <div class="modal-content">
+            <button id="btn-close">&times;</button>
+            <div id="modal-text"></div>
+            
+            <p class="reaction-title">Berikan Reaksi:</p>
+            <div class="reaction-bar">
+                <button class="btn-react" data-emoji="❤️">❤️</button>
+                <button class="btn-react" data-emoji="😂">😂</button>
+                <button class="btn-react" data-emoji="🥺">🥺</button>
+                <button class="btn-react" data-emoji="🔥">🔥</button>
+                <button class="btn-react" data-emoji="✨">✨</button>
+            </div>
+            <div id="active-reactions"></div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    
+    <script src="script.js"></script>
+</body>
+</html>
