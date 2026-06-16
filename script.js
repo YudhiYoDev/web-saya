@@ -1,5 +1,5 @@
 // 1. KONFIGURASI SUPABASE SELF-HOSTED COOLIFY
-const SUPABASE_URL = 'https://supabasekong-rz9k7kx1d763mrulbvdcr7yl.103.193.179.235.sslip.io';
+const SUPABASE_URL = 'https://api.yudhiyo-tecno.com';
 const SUPABASE_ANON_KEY = 'eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJzdXBhYmFzZSIsImlhdCI6MTc4MTUxODMyMCwiZXhwIjo0OTM3MTkxOTIwLCJyb2xlIjoiYW5vbiJ9.7MzLWh3rHPjrTP5h56wQHgGhv5v4GtI5yIM19Qdyw_c';
 
 // PERBAIKAN FATAL: Gunakan nama 'supabaseClient' dan ambil library dari 'window.supabase'
